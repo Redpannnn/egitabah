@@ -1,0 +1,141 @@
+=====================================================
+ CARA DEPLOY & EDIT — UNDANGAN EGI & TABAH
+ The Wedding of Egi Fernady Ginting & Tabah Br Simamora
+ Selasa, 5 Januari 2027
+=====================================================
+
+Pola deploy SAMA PERSIS dengan project Celestial Blue:
+Next.js → Cloudflare Pages + database Turso.
+
+ADA 2 CARA DEPLOY. Untuk "deploy langsung dari dashboard"
+pakai CARA A (folder deploy-ke-cloudflare/ sudah jadi,
+tinggal drag & drop — pola yang sama dengan folder
+pages-dist di Celestial Blue).
+
+SEMUA ASET SUDAH DI-BUNDLE:
+  • 8 gambar slide  → public/images/  (termasuk WHISING.jpg & BG.jpg)
+  • Musik latar     → public/assets/beautiful-in-white.mp3
+    (Shane Filan — Beautiful In White, play otomatis saat
+     tombol BUKA UNDANGAN ditekan)
+Tidak perlu upload apa pun ke repo aset lagi.
+
+=====================================================
+ LANGKAH 1 — BUAT DATABASE TURSO (gratis)
+=====================================================
+
+  turso db create undangan-egi-tabah --location sin
+  turso db show undangan-egi-tabah --url     -> DATABASE_URL
+  turso db tokens create undangan-egi-tabah  -> DATABASE_AUTH_TOKEN
+
+Tabel Guest & Rsvp dibuat OTOMATIS saat request pertama
+(tidak perlu migrasi/manual apa pun). RSVP & ucapan butuh
+env ini — tanpa itu undangan tetap jalan, tapi form ucapan
+tidak bisa menyimpan.
+
+=====================================================
+ LANGKAH 2 — DEPLOY (CLOUDFLARE DASHBOARD)
+=====================================================
+
+─────────────────────────────────────────────
+ CARA A — UPLOAD LANGSUNG / DRAG & DROP  ★
+─────────────────────────────────────────────
+Folder "deploy-ke-cloudflare/" SUDAH berisi hasil build
+final: website statis + _worker.js (API via Turso HTTP,
+TANPA npm dependency) + _routes.json. Tidak perlu Node
+atau npm install sama sekali.
+
+ 1. Ekstrak zip ini ke komputer.
+
+ 2. Cloudflare dashboard -> Workers & Pages -> Create
+    application -> Pages -> "Upload assets" (Direct Upload).
+
+ 3. Drag & drop FOLDER "deploy-ke-cloudflare/" (folder-nya
+    saja, isinya ikut otomatis).
+
+ 4. Sebelum/sesudah deploy: Settings -> Variables & Secrets
+    -> Add variable (isi untuk Production dan Preview):
+      DATABASE_URL         = libsql://undangan-egi-tabah-<org>.turso.io
+      DATABASE_AUTH_TOKEN  = (token dari langkah 1)
+
+ 5. Kalau env diisi SETELAH deploy pertama: buka deployment
+    -> "Create new deployment" -> upload ulang folder yang
+    sama supaya env langsung aktif.
+
+ Selesai! Update berikutnya kalau isi undangan diubah:
+ jalankan "npm run pages:dist" (butuh Node 22 + npm install),
+ lalu upload ulang folder deploy-ke-cloudflare/ yang baru.
+
+─────────────────────────────────────────────
+ CARA B — CONNECT TO GIT (auto rebuild saat push)
+─────────────────────────────────────────────
+ 1. Push folder ini ke GitHub (nama repo bebas, cth:
+    undangan-egi-tabah).
+
+ 2. Cloudflare dashboard -> Workers & Pages -> Create application
+    -> Pages -> "Connect to Git" -> pilih repo:
+
+      Framework preset        : Next.js
+      Build command           : npm run pages:build
+      Build output directory  : .open-next/assets
+
+ 3. Settings -> Variables & Secrets (isi untuk Production & Preview):
+      DATABASE_URL         = libsql://undangan-egi-tabah-<org>.turso.io
+      DATABASE_AUTH_TOKEN  = (token dari langkah 1)
+      NODE_VERSION         = 22
+    Setelah diisi -> Save and Deploy (build pertama ±2-4 menit).
+
+ 4. Setelah jadi, setiap `git push` otomatis rebuild.
+
+=====================================================
+ ALAMAT YANG DIPAKAI
+=====================================================
+
+  Undangan    : https://<project>.pages.dev/?to=<kode-tamu>
+  Kelola tamu : https://<project>.pages.dev/?manage
+                (tambah tamu -> dapat kode -> bagikan link)
+
+RSVP & ucapan tamu diisi tamu sendiri di slide ke-7
+(bg BG.jpg) — langsung tampil di daftar ucapan, dan bisa
+dilihat juga di Guest Manager tab "RSVP & Ucapan".
+
+=====================================================
+ GANTI ISI UNDANGAN (MUSIK, MAPS, TANGGAL, REKENING)
+=====================================================
+
+ - Semua pengaturkan ada di: src/lib/config.ts (ada komentarnya):
+     ASSET.music            -> file/link mp3 musik latar
+     WEDDING.pemberkatan    -> tanggal/waktu/maps gereja + countdown
+     WEDDING.resepsi        -> waktu/alamat/maps resepsi
+     GIFTS                  -> nomor rekening + nama pemilik
+     COVER_LAYOUT           -> posisi nama tamu & tombol di opening
+     COUNTDOWN_BOX          -> posisi angka countdown
+     PEMBERKATAN_MAPS       -> posisi tombol maps gereja
+     RESEPSI_MAPS           -> posisi tombol maps resepsi
+     GIFT_COPY_BUTTON       -> posisi tombol salin rekening
+ - Ganti gambar slide: timpa file di public/images/
+   (OPENING.jpg, WHISING.jpg, COUPLE.jpg, PEMBERKATAN.jpg,
+    RESEPSI.jpg, GIFT.jpg, BG.jpg, CLOSING.jpg)
+ - Ganti musik: timpa public/assets/beautiful-in-white.mp3
+ - Setelah edit:
+     Cara A -> npm run pages:dist  -> upload ulang deploy-ke-cloudflare/
+     Cara B -> commit & push       -> Cloudflare Pages auto rebuild
+
+ JALANKAN DI KOMPUTER SENDIRI (opsional, butuh Node 22):
+       npm install  ->  npm run dev  ->  buka http://localhost:3000
+
+=====================================================
+ CATATAN PENTING
+=====================================================
+
+ - _worker.js (di deploy-ke-cloudflare/, sumbernya deploy/worker.mjs)
+   meniru Turso HTTP API v2 (/v2/pipeline) langsung pakai fetch —
+   TANPA npm dependency, jadi bundle kecil dan aman drag & drop.
+   Pola identik dengan worker Celestial Blue.
+ - Guest Manager sengaja dibedakan warnanya dari Celestial Blue:
+   tema Maroon Kraft (merah marun + krem kraft + emas) sesuai
+   desain undangan Egi & Tabah.
+ - Data tamu & RSVP tersimpan di Turso (aman, tidak hilang).
+ - Guest Manager terbuka untuk siapa saja yang tahu URL /?manage.
+   Kalau mau lebih aman, bisa ditambah cek password di
+   src/app/api/guests/route.ts + deploy/worker.mjs.
+ - Free tier Turso jauh lebih dari cukup (ratusan tamu + RSVP).
