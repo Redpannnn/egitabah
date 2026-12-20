@@ -33,7 +33,7 @@ export const ASSET = {
   wishing: ["/images/WHISINGP2.jpg", `${RAW}/WHISINGP2.jpg`, `${CDN}/WHISINGP2.jpg`],
 
   /** Slide 3 — Couple */
-  couple: ["/images/COUPLEP2.jpg", `${RAW}/COUPLEP2.jpg`, `${CDN}/COUPLEP2.jpg`],
+  couple: ["/images/COUPLEP3.jpg", `${RAW}/COUPLEP3.jpg`, `${CDN}/COUPLEP3.jpg`],
 
   /** Slide 4 — Pemberkatan (tombol maps + countdown dioverlay) */
   pemberkatan: [
@@ -46,7 +46,7 @@ export const ASSET = {
   resepsi: ["/images/RESEPSIP2.jpg", `${RAW}/RESEPSIP2.jpg`, `${CDN}/RESEPSIP2.jpg`],
 
   /** Slide 6 — Gift (tombol salin nomor rekening dioverlay) */
-  gift: ["/images/GIFTP2.jpg", `${RAW}/GIFTP2.jpg`, `${CDN}/GIFTP2.jpg`],
+  gift: ["/images/GIFTP3.jpg", `${RAW}/GIFTP3.jpg`, `${CDN}/GIFTP3.jpg`],
 
   /** Slide 7 — RSVP & Ucapan (bg kraft bersih, form + daftar ucapan dioverlay) */
   rsvpBg: ["/images/BG.jpg", `${RAW}/BG.jpg`, `${CDN}/BG.jpg`],
