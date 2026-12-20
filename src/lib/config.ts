@@ -121,7 +121,7 @@ export const COVER_LAYOUT = {
  *   fontSizeCqw    → ukuran font angka (cqw = % lebar gambar)
  */
 export const COUNTDOWN_BOX = {
-  bottomPct: 10.2,
+  bottomPct: 12.2,
   fontSizeCqw: 6.2,
   labelCenters: [33.3, 44.0, 54.7, 66.9],
 };
@@ -134,7 +134,7 @@ export const COUNTDOWN_BOX = {
  */
 export const PEMBERKATAN_MAPS = {
   label: "Maps",
-  topPct: 63.5,
+  topPct: 65.5,
   leftPct: 80.6,
 };
 
@@ -157,7 +157,7 @@ export const RESEPSI_MAPS = {
  */
 export const GIFT_COPY_BUTTONS = [
   { topPct: 43.0, leftPct: 35 }, // Tombol salin ke-1 (geser topPct & leftPct)
-  { topPct: 63.0, leftPct: 35 }, // Tombol salin ke-2 (sesuaikan posisinya)
+  { topPct: 62.0, leftPct: 35 }, // Tombol salin ke-2 (sesuaikan posisinya)
 ];
 
 /**
