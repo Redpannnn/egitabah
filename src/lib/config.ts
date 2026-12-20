@@ -134,7 +134,7 @@ export const COUNTDOWN_BOX = {
  */
 export const PEMBERKATAN_MAPS = {
   label: "Maps",
-  topPct: 67.0,
+  topPct: 62.0,
   leftPct: 80.6,
 };
 
@@ -155,10 +155,10 @@ export const RESEPSI_MAPS = {
  * Tombol "Salin Nomor Rekening" dioverlay di bawah kartu (±53.5%).
  * Kalau GIFTS dikosongkan [], tombol salin otomatis disembunyikan.
  */
-export const GIFT_COPY_BUTTON = {
-  topPct: 53.4,
-  leftPct: 50,
-};
+export const GIFT_COPY_BUTTONS = [
+  { topPct: 53.4, leftPct: 50 }, // Tombol salin ke-1 (geser topPct & leftPct)
+  { topPct: 75.0, leftPct: 50 }, // Tombol salin ke-2 (sesuaikan posisinya)
+];
 
 /**
  * Slide RSVP & UCAPAN (setelah GIFT) — memakai BG.jpg sebagai latar
@@ -172,4 +172,5 @@ export const RSVP_SLIDE = {
 
 export const GIFTS: { bank: string; account: string; holder: string }[] = [
   { bank: "BRI", account: "537901011108534", holder: "Tabah Simamora" },
+  { bank: "Seabank", account: "901743407531", holder: "Tabah Simamora" },
 ];
