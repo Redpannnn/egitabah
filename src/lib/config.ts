@@ -157,7 +157,7 @@ export const RESEPSI_MAPS = {
  */
 export const GIFT_COPY_BUTTONS = [
   { topPct: 43.0, leftPct: 35 }, // Tombol salin ke-1 (geser topPct & leftPct)
-  { topPct: 62.0, leftPct: 35 }, // Tombol salin ke-2 (sesuaikan posisinya)
+  { topPct: 64.0, leftPct: 35 }, // Tombol salin ke-2 (sesuaikan posisinya)
 ];
 
 /**
