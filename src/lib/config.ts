@@ -62,9 +62,9 @@ export const ASSET = {
    * link ke depan daftar ini.
    */
   music: [
-    "/assets/haribahagia.mp3",
-    `${RAW}/haribahagia.mp3`,
-    `${CDN}/haribahagia.mp3`,
+    "/assets/hari-bahagia.mp3",
+    `${RAW}/hari-bahagia.mp3`,
+    `${CDN}/hari-bahagia.mp3`,
   ],
 } as const;
 
