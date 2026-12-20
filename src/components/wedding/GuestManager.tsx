@@ -52,7 +52,7 @@ const inputCls =
  *
  * • Tambah tamu satu-satu (opsional custom kode)
  * • Tambah cepat: satu baris = satu tamu
- * • Salin link undangan per tamu  → /?to=<kode>
+ * • Salin undangan WhatsApp + link per tamu → /?to=<kode>
  * • Edit / hapus tamu
  * • Lihat semua RSVP & ucapan
  *
@@ -249,13 +249,24 @@ export default function GuestManager() {
     }
   };
 
-  const copyLink = async (code: string) => {
-    const link = `${window.location.origin}/?to=${code}`;
+  const copyLink = async (g: Guest) => {
+    const link = `${window.location.origin}/?to=${g.code}`;
+    const message = `Syalom / Salam sejahtera dalam kasih Tuhan Yesus Kristus,
+
+Dengan penuh syukur atas berkat dan kasih karunia Tuhan, serta tanpa mengurangi rasa hormat kami, melalui pesan ini kami *Egi Fernady Ginting & Tabah Br Simamora* mengundang Bapak/Ibu/Sdr/i ${g.name} untuk berkenan hadir dalam acara pernikahan kami.
+
+Detail Acara:
+Link undangan: ${link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Sdr/i berkenan hadir serta memberikan doa restu bagi kami.
+
+Terima kasih kami sampaikan kepada Bapak/Ibu/Sdr/i ${g.name}. Tuhan Yesus memberkati.`;
+
     try {
-      await navigator.clipboard.writeText(link);
-      toast.success("Link undangan disalin", { description: link });
+      await navigator.clipboard.writeText(message);
+      toast.success("Undangan & link disalin", { description: g.name });
     } catch {
-      toast.error("Gagal menyalin link", { description: link });
+      toast.error("Gagal menyalin undangan", { description: link });
     }
   };
 
@@ -436,7 +447,8 @@ export default function GuestManager() {
             </h3>
             <p className="mt-2 text-sm text-[#6d4a3a]">
               {deleteTarget.name} akan dihapus permanen. Link undangan dengan
-              kode <span className="font-mono">&ldquo;{deleteTarget.code}&rdquo;</span>{" "}
+              kode{" "}
+              <span className="font-mono">&ldquo;{deleteTarget.code}&rdquo;</span>{" "}
               tidak akan berfungsi lagi.
             </p>
             <div className="mt-5 flex justify-end gap-2">
@@ -521,7 +533,7 @@ function GuestsTab(props: {
   onBulk: () => void;
   onEdit: (g: Guest) => void;
   onDelete: (g: Guest) => void;
-  onCopy: (code: string) => void;
+  onCopy: (g: Guest) => void;
 }) {
   const {
     loading,
@@ -685,11 +697,11 @@ function GuestsTab(props: {
                     </td>
                     <td className="px-4 py-3">
                       <button
-                        onClick={() => onCopy(g.code)}
+                        onClick={() => onCopy(g)}
                         className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[#7b2d26] transition hover:bg-[#7b2d26] hover:text-[#f9f2e3]"
                       >
                         <Copy className="h-3.5 w-3.5" aria-hidden />
-                        Salin Link
+                        Salin Undangan
                       </button>
                     </td>
                     <td className="px-4 py-3 text-xs text-[#97785f]">
