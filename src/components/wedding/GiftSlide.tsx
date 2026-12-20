@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
-import { ASSET, GIFTS, GIFT_COPY_BUTTON } from "@/lib/config";
+import { ASSET, GIFTS, GIFT_COPY_BUTTONS } from "@/lib/config";
 import SmartImage from "./SmartImage";
 
 /**
