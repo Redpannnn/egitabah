@@ -43,7 +43,7 @@ export const ASSET = {
   ],
 
   /** Slide 5 — Resepsi (tombol maps dioverlay) */
-  resepsi: ["/images/RESEPSIP2.jpg", `${RAW}/RESEPSIP2.jpg`, `${CDN}/RESEPSIP2.jpg`],
+  resepsi: ["/images/RESEPSIP3.jpg", `${RAW}/RESEPSIP3.jpg`, `${CDN}/RESEPSIP3.jpg`],
 
   /** Slide 6 — Gift (tombol salin nomor rekening dioverlay) */
   gift: ["/images/GIFTP3.jpg", `${RAW}/GIFTP3.jpg`, `${CDN}/GIFTP3.jpg`],
