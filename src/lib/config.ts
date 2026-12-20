@@ -134,7 +134,7 @@ export const COUNTDOWN_BOX = {
  */
 export const PEMBERKATAN_MAPS = {
   label: "Maps",
-  topPct: 62.0,
+  topPct: 64.5,
   leftPct: 80.6,
 };
 
@@ -156,8 +156,8 @@ export const RESEPSI_MAPS = {
  * Kalau GIFTS dikosongkan [], tombol salin otomatis disembunyikan.
  */
 export const GIFT_COPY_BUTTONS = [
-  { topPct: 53.4, leftPct: 50 }, // Tombol salin ke-1 (geser topPct & leftPct)
-  { topPct: 75.0, leftPct: 50 }, // Tombol salin ke-2 (sesuaikan posisinya)
+  { topPct: 48.0, leftPct: 35 }, // Tombol salin ke-1 (geser topPct & leftPct)
+  { topPct: 60.0, leftPct: 35 }, // Tombol salin ke-2 (sesuaikan posisinya)
 ];
 
 /**
