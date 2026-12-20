@@ -25,34 +25,34 @@ const CDN =
 
 export const ASSET = {
   /** Slide 1 — Opening (nama tamu + tombol Buka Undangan dioverlay) */
-  opening: ["/images/OPENING.jpg", `${RAW}/OPENING.jpg`, `${CDN}/OPENING.jpg`],
+  opening: ["/images/OPENINGP2.jpg", `${RAW}/OPENINGP2.jpg`, `${CDN}/OPENINGP2.jpg`],
 
   /** Slide 2 — Wishing "OUR WISH WEDDING" (musik otomatis play saat
    *  Buka Undangan ditekan). CATATAN: nama file di repo aset memang
    *  "WHISING.jpg" (ejaan repo), BUKAN "WISHING.jpg". */
-  wishing: ["/images/WHISING.jpg", `${RAW}/WHISING.jpg`, `${CDN}/WHISING.jpg`],
+  wishing: ["/images/WHISINGP2.jpg", `${RAW}/WHISINGP2.jpg`, `${CDN}/WHISINGP2.jpg`],
 
   /** Slide 3 — Couple */
-  couple: ["/images/COUPLE.jpg", `${RAW}/COUPLE.jpg`, `${CDN}/COUPLE.jpg`],
+  couple: ["/images/COUPLEP2.jpg", `${RAW}/COUPLEP2.jpg`, `${CDN}/COUPLEP2.jpg`],
 
   /** Slide 4 — Pemberkatan (tombol maps + countdown dioverlay) */
   pemberkatan: [
-    "/images/PEMBERKATAN.jpg",
-    `${RAW}/PEMBERKATAN.jpg`,
-    `${CDN}/PEMBERKATAN.jpg`,
+    "/images/PEMBERKATANP2.jpg",
+    `${RAW}/PEMBERKATANP2.jpg`,
+    `${CDN}/PEMBERKATANP2.jpg`,
   ],
 
   /** Slide 5 — Resepsi (tombol maps dioverlay) */
-  resepsi: ["/images/RESEPSI.jpg", `${RAW}/RESEPSI.jpg`, `${CDN}/RESEPSI.jpg`],
+  resepsi: ["/images/RESEPSIP2.jpg", `${RAW}/RESEPSIP2.jpg`, `${CDN}/RESEPSIP2.jpg`],
 
   /** Slide 6 — Gift (tombol salin nomor rekening dioverlay) */
-  gift: ["/images/GIFT.jpg", `${RAW}/GIFT.jpg`, `${CDN}/GIFT.jpg`],
+  gift: ["/images/GIFTP2.jpg", `${RAW}/GIFTP2.jpg`, `${CDN}/GIFTP2.jpg`],
 
   /** Slide 7 — RSVP & Ucapan (bg kraft bersih, form + daftar ucapan dioverlay) */
   rsvpBg: ["/images/BG.jpg", `${RAW}/BG.jpg`, `${CDN}/BG.jpg`],
 
   /** Slide 8 — Closing / penutup */
-  closing: ["/images/CLOSING.jpg", `${RAW}/CLOSING.jpg`, `${CDN}/CLOSING.jpg`],
+  closing: ["/images/CLOSINGP2.jpg", `${RAW}/CLOSINGP2.jpg`, `${CDN}/CLOSINGP2.jpg`],
 
   /**
    * Musik latar: Shane Filan - Beautiful In White (sudah di-bundle di
@@ -62,9 +62,9 @@ export const ASSET = {
    * link ke depan daftar ini.
    */
   music: [
-    "/assets/beautiful-in-white.mp3",
-    `${RAW}/beautiful-in-white.mp3`,
-    `${CDN}/beautiful-in-white.mp3`,
+    "/assets/hari-bahagia.mp3",
+    `${RAW}/hari-bahagia.mp3`,
+    `${CDN}/hari-bahagia.mp3`,
   ],
 } as const;
 
