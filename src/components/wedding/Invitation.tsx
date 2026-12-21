@@ -9,6 +9,7 @@ import WishingSlide from "./WishingSlide";
 import ImageSlide from "./ImageSlide";
 import PemberkatanSlide from "./PemberkatanSlide";
 import ResepsiSlide from "./ResepsiSlide";
+import GallerySlide from "./GallerySlide";
 import GiftSlide from "./GiftSlide";
 import RsvpSlide from "./RsvpSlide";
 
@@ -22,9 +23,10 @@ import RsvpSlide from "./RsvpSlide";
  *   Slide 3  : COUPLE.jpg — mempelai
  *   Slide 4  : PEMBERKATAN.jpg — tombol maps + countdown 5 Jan 2027
  *   Slide 5  : RESEPSI.jpg — tombol maps
- *   Slide 6  : GIFT.jpg — tombol salin nomor rekening
- *   Slide 7  : RSVP & Ucapan (BG.jpg) — form kehadiran + daftar ucapan
- *   Slide 8  : CLOSING.jpg — penutup
+ *   Slide 6  : OUR GALLERY — foto-foto mempelai (bisa di-tap → lightbox)
+ *   Slide 7  : GIFT.jpg — tombol salin nomor rekening
+ *   Slide 8  : RSVP & Ucapan (BG.jpg) — form kehadiran + daftar ucapan
+ *   Slide 9  : CLOSING.jpg — penutup
  */
 export default function Invitation() {
   const searchParams = useSearchParams();
@@ -162,13 +164,16 @@ export default function Invitation() {
           {/* Slide 5 — Resepsi + maps */}
           <ResepsiSlide />
 
-          {/* Slide 6 — Gift + salin nomor rekening */}
+          {/* Slide 6 — Our Gallery (foto-foto mempelai) */}
+          <GallerySlide />
+
+          {/* Slide 7 — Gift + salin nomor rekening */}
           <GiftSlide />
 
-          {/* Slide 7 — RSVP & Ucapan (form kehadiran + daftar ucapan) */}
+          {/* Slide 8 — RSVP & Ucapan (form kehadiran + daftar ucapan) */}
           <RsvpSlide guestName={guestName} />
 
-          {/* Slide 8 — Penutup */}
+          {/* Slide 9 — Penutup */}
           <ImageSlide
             srcs={ASSET.closing}
             alt="Penutup — terima kasih Egi & Tabah"
