@@ -33,7 +33,7 @@ export const ASSET = {
   wishing: ["/images/WHISINGP2.jpg", `${RAW}/WHISINGP2.jpg`, `${CDN}/WHISINGP2.jpg`],
 
   /** Slide 3 — Couple */
-  couple: ["/images/COUPLEP3.jpg", `${RAW}/COUPLEP3.jpg`, `${CDN}/COUPLEP3.jpg`],
+  couple: ["/images/COUPLEP4.jpg", `${RAW}/COUPLEP4.jpg`, `${CDN}/COUPLEP3.jpg`],
 
   /** Slide 4 — Pemberkatan (tombol maps + countdown dioverlay) */
   pemberkatan: [
