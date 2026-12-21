@@ -45,13 +45,27 @@ export const ASSET = {
   /** Slide 5 — Resepsi (tombol maps dioverlay) */
   resepsi: ["/images/RESEPSIP3.jpg", `${RAW}/RESEPSIP3.jpg`, `${CDN}/RESEPSIP3.jpg`],
 
-  /** Slide 6 — Gift (tombol salin nomor rekening dioverlay) */
+  /**
+   * Slide 6 — Our Gallery (foto-foto mempelai).
+   * CATATAN: nama file di repo aset memang ".jpeg" (bukan ".jpg").
+   * Mau ganti/tambah foto? Cukup ubah daftar di bawah ini
+   * (urutannya = urutan tampil di slide gallery).
+   */
+  gallery: [
+    [`${RAW}/G1.jpeg`, `${CDN}/G1.jpeg`],
+    [`${RAW}/G2.jpeg`, `${CDN}/G2.jpeg`],
+    [`${RAW}/G3.jpeg`, `${CDN}/G3.jpeg`],
+    [`${RAW}/G4.jpeg`, `${CDN}/G4.jpeg`],
+    [`${RAW}/G5.jpeg`, `${CDN}/G5.jpeg`],
+  ],
+
+  /** Slide 7 — Gift (tombol salin nomor rekening dioverlay) */
   gift: ["/images/GIFTP5.jpg", `${RAW}/GIFTP5.jpg`, `${CDN}/GIFTP5.jpg`],
 
-  /** Slide 7 — RSVP & Ucapan (bg kraft bersih, form + daftar ucapan dioverlay) */
+  /** Slide 8 — RSVP & Ucapan (bg kraft bersih, form + daftar ucapan dioverlay) */
   rsvpBg: ["/images/BG.jpg", `${RAW}/BG.jpg`, `${CDN}/BG.jpg`],
 
-  /** Slide 8 — Closing / penutup */
+  /** Slide 9 — Closing / penutup */
   closing: ["/images/CLOSINGP2.jpg", `${RAW}/CLOSINGP2.jpg`, `${CDN}/CLOSINGP2.jpg`],
 
   /**
