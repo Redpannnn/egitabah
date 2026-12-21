@@ -59,6 +59,13 @@ export const ASSET = {
     [`${RAW}/G5.jpeg`, `${CDN}/G5.jpeg`],
   ],
 
+  /**
+   * Latar slide 6 — Our Gallery (kertas kraft).
+   * Sekarang menunjuk BG.jpg (file yang sama dengan latar RSVP).
+   * GANTI di sini kalau mau latar gallery beda sendiri.
+   */
+  galleryBg: ["/images/BG.jpg", `${RAW}/BG.jpg`, `${CDN}/BG.jpg`],
+
   /** Slide 7 — Gift (tombol salin nomor rekening dioverlay) */
   gift: ["/images/GIFTP5.jpg", `${RAW}/GIFTP5.jpg`, `${CDN}/GIFTP5.jpg`],
 
