@@ -46,7 +46,7 @@ export const ASSET = {
   resepsi: ["/images/RESEPSIP3.jpg", `${RAW}/RESEPSIP3.jpg`, `${CDN}/RESEPSIP3.jpg`],
 
   /** Slide 6 — Gift (tombol salin nomor rekening dioverlay) */
-  gift: ["/images/GIFTP4.jpg", `${RAW}/GIFTP4.jpg`, `${CDN}/GIFTP4.jpg`],
+  gift: ["/images/GIFTP5.jpg", `${RAW}/GIFTP5.jpg`, `${CDN}/GIFTP5.jpg`],
 
   /** Slide 7 — RSVP & Ucapan (bg kraft bersih, form + daftar ucapan dioverlay) */
   rsvpBg: ["/images/BG.jpg", `${RAW}/BG.jpg`, `${CDN}/BG.jpg`],
